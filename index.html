@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashMind</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-animation">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>⚡ FlashMind</h1>
+      <p class="subtitle">Master anything, one card at a time</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="card-count" id="cardCount">Card 1 of 6</p>
+
+    <!-- Flashcard -->
+    <div class="card-container" onclick="flipCard()">
+      <div class="card" id="card">
+        <div class="card-front">
+          <div class="card-label">QUESTION</div>
+          <p id="question-text">What is HTML?</p>
+          <div class="hint">👆 Tap to reveal answer</div>
+        </div>
+        <div class="card-back">
+          <div class="card-label">ANSWER</div>
+          <p id="answer-text">HyperText Markup Language — used to structure web pages</p>
+          <div class="hint">👆 Tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button class="btn-prev" onclick="prevCard()">← Prev</button>
+      <button class="btn-flip" onclick="flipCard()">🔄 Flip</button>
+      <button class="btn-next" onclick="nextCard()">Next →</button>
+    </div>
+
+    <!-- Add Card Section -->
+    <div class="add-section">
+      <button class="btn-toggle" onclick="toggleForm()">➕ Add New Card</button>
+      <div class="form-box" id="formBox">
+        <input type="text" id="newQuestion" placeholder="Enter question..." />
+        <input type="text" id="newAnswer" placeholder="Enter answer..." />
+        <div class="form-btns">
+          <button class="btn-save" onclick="addCard()">✅ Save Card</button>
+          <button class="btn-cancel" onclick="toggleForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <!-- Edit Button -->
+<button class="btn-edit" onclick="editCard()">✏️ Edit This Card</button>
+
+<!-- Edit Form -->
+<div class="edit-box" id="editBox">
+  <input type="text" id="editQuestion" placeholder="Edit question..." />
+  <input type="text" id="editAnswer" placeholder="Edit answer..." />
+  <div class="form-btns">
+    <button class="btn-save" onclick="saveEdit()">✅ Save Changes</button>
+    <button class="btn-cancel" onclick="closeEdit()">Cancel</button>
+  </div>
+</div>
+
+   <!-- Quiz Mode -->
+    <div class="quiz-section" id="quizSection">
+      <div class="quiz-box">
+        <p class="quiz-label">🧠 Quiz Mode</p>
+        <p class="quiz-question" id="quizQuestion"></p>
+        <input type="text" id="quizInput" placeholder="Type your answer here..." />
+        <button class="btn-check" onclick="checkAnswer()">✅ Check Answer</button>
+        <div class="quiz-result" id="quizResult"></div>
+        <button class="btn-next-quiz" onclick="nextQuiz()">Next Question →</button>
+      </div>
+    </div>
+
+    <button class="btn-quiz-toggle" onclick="toggleQuiz()">🧠 Quiz Mode</button>
+
+    <!-- Delete Button -->
+    <button class="btn-delete" onclick="deleteCard()">🗑️ Delete This Card</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
